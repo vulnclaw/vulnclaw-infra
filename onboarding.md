@@ -30,6 +30,16 @@ Then open Tailscale app and sign in with your invited account.
 cat ~/.ssh/vulnclaw_onebox.pub
 ```
 
+6. After the team gives you the Tailscale DNS name and Linux username, add local SSH alias:
+
+```bash
+Host vulnclaw-onebox
+  HostName <tailscale-dns-name>
+  User <linux-user>
+  IdentityFile ~/.ssh/vulnclaw_onebox
+  IdentitiesOnly yes
+```
+
 Do not share your private key.
 
 ## Runbook
@@ -64,16 +74,7 @@ EOF
 tailscale status --self --json | jq -r '.Self.DNSName'
 ```
 
-5. Ask teammate to add local SSH alias:
-
-```bash
-Host vulnclaw-onebox
-  HostName <tailscale-dns-name>
-  User <linux-user>
-  IdentityFile ~/.ssh/vulnclaw_onebox
-  IdentitiesOnly yes
-```
-
+5. Share the Tailscale DNS name and Linux username with the teammate.
 6. Validate teammate access:
 
 ```bash
