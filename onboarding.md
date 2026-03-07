@@ -10,11 +10,8 @@ For the person being onboarded.
 3. Install and sign in to Tailscale on your local machine (same tailnet as the team).
 
 Mac:
-```bash
-brew install --cask tailscale
-```
-
-Then open Tailscale app and sign in with your invited account.
+- Install Tailscale from the Mac App Store (search for `Tailscale`).
+- Open Tailscale app and sign in with your invited account.
 
 4. Create a dedicated SSH key pair locally:
 

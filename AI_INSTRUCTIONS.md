@@ -25,4 +25,5 @@ This repository uses a single shared instruction source for AI coding agents.
 ## Git expectations
 
 1. Commit messages should be short and descriptive.
-2. Push to `main` only for reviewed, intentional repository changes.
+2. Always create a branch and open a Pull Request for changes.
+3. Do not push directly to `main`.
