@@ -7,7 +7,16 @@ For the person being onboarded.
 1. Join Slack workspace: `vulnclaw.slack.com`.
 2. Request access to shared docs folder:
    - `https://drive.google.com/drive/u/0/folders/1GMB1yLLwNdvtq8n7KQAZG_aDeCLz_g1Y`
-3. Create a dedicated SSH key pair locally:
+3. Install and sign in to Tailscale on your local machine (same tailnet as the team).
+
+Mac:
+```bash
+brew install --cask tailscale
+```
+
+Then open Tailscale app and sign in with your invited account.
+
+4. Create a dedicated SSH key pair locally:
 
 ```bash
 ./scripts/setup_ssh_key.sh \
@@ -15,7 +24,7 @@ For the person being onboarded.
   --email "your-email@company.com"
 ```
 
-4. Share only the public key with the team:
+5. Share only the public key with the team:
 
 ```bash
 cat ~/.ssh/vulnclaw_onebox.pub
@@ -31,7 +40,8 @@ Target box:
 - `personal.convictionaltrading.com`
 - Access path: SSH via browser terminal from hosting provider, or normal SSH client.
 
-Install the new public key for the target Linux user:
+1. Invite/approve the new teammate in Tailscale and confirm their device is connected.
+2. Install the new public key for the target Linux user:
 
 ```bash
 mkdir -p ~/.ssh
@@ -40,7 +50,7 @@ touch ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 ```
 
-Append the provided public key:
+3. Append the provided public key:
 
 ```bash
 cat >> ~/.ssh/authorized_keys <<'EOF'
@@ -48,15 +58,15 @@ ssh-ed25519 AAAA...REPLACE_WITH_REAL_PUBLIC_KEY... user@company.com
 EOF
 ```
 
-Set up a stable local SSH alias using Tailscale DNS name (recommended):
+4. Get the server MagicDNS name (recommended, avoid fixed IP):
 
 ```bash
-# On the server, get the MagicDNS name (example: khanh-ms-7c02.tail123.ts.net)
 tailscale status --self --json | jq -r '.Self.DNSName'
 ```
 
+5. Ask teammate to add local SSH alias:
+
 ```bash
-# On local machine, add ~/.ssh/config entry
 Host vulnclaw-onebox
   HostName <tailscale-dns-name>
   User <linux-user>
@@ -64,7 +74,7 @@ Host vulnclaw-onebox
   IdentitiesOnly yes
 ```
 
-Validate teammate access:
+6. Validate teammate access:
 
 ```bash
 ssh vulnclaw-onebox
