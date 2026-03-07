@@ -44,8 +44,9 @@ Do not share your private key.
 For the current VulnClaw team.
 
 Target box:
-- `personal.convictionaltrading.com`
-- Access path: SSH via browser terminal from hosting provider, or normal SSH client.
+- Tailscale DNS: `khanh-ms-7c02.tail1bf45c.ts.net`
+- Local SSH alias: `vulnclaw-onebox`
+- Access path: SSH over Tailscale from local machine. Browser terminal is fallback only.
 
 1. Invite/approve the new teammate in Tailscale and confirm their device is connected.
 2. Install the new public key for the target Linux user:
