@@ -2,6 +2,17 @@
 
 Infrastructure and operational scripts for VulnClaw.
 
+## AI Agent Instructions
+
+Shared instruction source:
+
+- `/Users/khanhldt/src/vulnclaw/vulnclaw-infra/AI_INSTRUCTIONS.md`
+
+Wrapper files for agent compatibility:
+
+- `/Users/khanhldt/src/vulnclaw/vulnclaw-infra/CLAUDE.md`
+- `/Users/khanhldt/src/vulnclaw/vulnclaw-infra/AGENTS.md`
+
 ## Runbooks
 
 Use the runbook that matches your role:
