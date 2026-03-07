@@ -11,14 +11,14 @@ For the person being onboarded.
 
 ```bash
 ./scripts/setup_ssh_key.sh \
-  --key-name vulnclaw_personal_box \
+  --key-name vulnclaw_onebox \
   --email "your-email@company.com"
 ```
 
 4. Share only the public key with the team:
 
 ```bash
-cat ~/.ssh/vulnclaw_personal_box.pub
+cat ~/.ssh/vulnclaw_onebox.pub
 ```
 
 Do not share your private key.
@@ -48,8 +48,24 @@ ssh-ed25519 AAAA...REPLACE_WITH_REAL_PUBLIC_KEY... user@company.com
 EOF
 ```
 
+Set up a stable local SSH alias using Tailscale DNS name (recommended):
+
+```bash
+# On the server, get the MagicDNS name (example: khanh-ms-7c02.tail123.ts.net)
+tailscale status --self --json | jq -r '.Self.DNSName'
+```
+
+```bash
+# On local machine, add ~/.ssh/config entry
+Host vulnclaw-onebox
+  HostName <tailscale-dns-name>
+  User <linux-user>
+  IdentityFile ~/.ssh/vulnclaw_onebox
+  IdentitiesOnly yes
+```
+
 Validate teammate access:
 
 ```bash
-ssh -i ~/.ssh/vulnclaw_personal_box <user>@personal.convictionaltrading.com
+ssh vulnclaw-onebox
 ```

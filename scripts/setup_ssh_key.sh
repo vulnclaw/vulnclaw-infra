@@ -14,7 +14,7 @@ Usage:
   setup_ssh_key.sh --key-name <name> --email <email> [options]
 
 Required:
-  --key-name <name>        Key filename under ~/.ssh (example: vulnclaw_dev)
+  --key-name <name>        Key filename under ~/.ssh (example: vulnclaw_onebox)
   --email <email>          Comment for the SSH key
 
 Optional:
@@ -25,9 +25,9 @@ Optional:
   -h, --help               Show this help
 
 Examples:
-  ./scripts/setup_ssh_key.sh --key-name vulnclaw_dev --email you@company.com
-  ./scripts/setup_ssh_key.sh --key-name vulnclaw_dev --email you@company.com \
-    --target-user ubuntu --target-host 203.0.113.10
+  ./scripts/setup_ssh_key.sh --key-name vulnclaw_onebox --email you@company.com
+  ./scripts/setup_ssh_key.sh --key-name vulnclaw_onebox --email you@company.com \
+    --target-user ubuntu --target-host personal.convictionaltrading.com
 EOF
 }
 
