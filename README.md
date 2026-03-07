@@ -2,19 +2,27 @@
 
 Infrastructure and operational scripts for VulnClaw.
 
+## Runbooks
+
+Use the runbook that matches your role:
+
+1. Onboarding person (create key pair only):
+- `/Users/khanhldt/src/vulnclaw/vulnclaw-infra/runbooks/onboarding-create-key.md`
+
+2. Current VulnClaw team (install teammate public key on box):
+- `/Users/khanhldt/src/vulnclaw/vulnclaw-infra/runbooks/team-install-key.md`
+
+Target box for team installation runbook:
+
+- `personal.convictionaltrading.com` (SSH via browser console or SSH client)
+
 ## SSH key setup helper
 
-Use `scripts/setup_ssh_key.sh` to:
+Script path:
 
-1. generate a new dedicated SSH key pair on your local machine
-2. print the public key for manual install
-3. optionally install the public key on a target server via SSH
+- `/Users/khanhldt/src/vulnclaw/vulnclaw-infra/scripts/setup_ssh_key.sh`
 
-This script installs only the **public key** on the target machine. Never copy your private key to a server.
-
-## Usage
-
-Create a key only:
+Create key only:
 
 ```bash
 ./scripts/setup_ssh_key.sh \
@@ -22,31 +30,19 @@ Create a key only:
   --email "you@company.com"
 ```
 
-Create a key and install to a server:
+Create key and install directly via SSH:
 
 ```bash
 ./scripts/setup_ssh_key.sh \
   --key-name vulnclaw_dev \
   --email "you@company.com" \
   --target-user ubuntu \
-  --target-host 203.0.113.10
+  --target-host personal.convictionaltrading.com
 ```
 
 Optional flags:
 
-- `--target-port 22` for non-default SSH port
-- `--force` to overwrite an existing key file
+- `--target-port 22`
+- `--force`
 
-## What the script does on target machine
-
-- creates `~/.ssh` if needed (mode `700`)
-- appends the public key to `~/.ssh/authorized_keys` if missing
-- sets `authorized_keys` mode to `600`
-
-## Recommended next steps
-
-After confirming key login works, harden SSH on the server:
-
-- `PasswordAuthentication no`
-- `PermitRootLogin no`
-- restart SSH service after validation (`sshd -t` first)
+This script installs only the **public key** on the target machine. Never copy your private key to a server.
