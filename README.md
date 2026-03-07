@@ -1,8 +1,5 @@
 # vulnclaw-infra
 
-Minimal index:
+- [Onboarding](./onboarding.md)
 
-- Onboarding and team runbook: `onboarding.md`
-- SSH helper script: `scripts/setup_ssh_key.sh`
-- Shared AI instructions: `AI_INSTRUCTIONS.md`
-- Agent wrappers: `CLAUDE.md`, `AGENTS.md`
+`AGENTS.md`, `CLAUDE.md`, and `AI_INSTRUCTIONS.md` are included for AI coding assistants.
