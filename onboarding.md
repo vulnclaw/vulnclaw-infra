@@ -43,6 +43,9 @@ Do not share your private key.
 
 For the current VulnClaw team.
 
+Note: `./scripts/setup_ssh_key.sh` is only for the person being onboarded to generate their local key.
+Operators should use the manual commands below to install the provided public key.
+
 Target box:
 - Tailscale DNS: `khanh-ms-7c02.tail1bf45c.ts.net`
 - Local SSH alias: `vulnclaw-onebox`
