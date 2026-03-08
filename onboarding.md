@@ -43,31 +43,42 @@ Do not share your private key.
 
 For the current VulnClaw team.
 
+Note: `./scripts/setup_ssh_key.sh` is only for the person being onboarded to generate their local key.
+Operators should use the manual commands below to install the provided public key.
+
 Target box:
 - Tailscale DNS: `khanh-ms-7c02.tail1bf45c.ts.net`
 - Local SSH alias: `vulnclaw-onebox`
 - Access path: SSH over Tailscale from local machine. Browser terminal is fallback only.
 
 1. Invite/approve the new teammate in Tailscale and confirm their device is connected.
-2. Install the new public key for the target Linux user:
+2. Set variables for the new Linux account and their provided public key:
 
 ```bash
-mkdir -p ~/.ssh
-chmod 700 ~/.ssh
-touch ~/.ssh/authorized_keys
-chmod 600 ~/.ssh/authorized_keys
+NEW_LINUX_USER=<linux-user-for-new-teammate>
+NEW_PUBLIC_KEY='ssh-ed25519 AAAA...REPLACE_WITH_REAL_PUBLIC_KEY... user@company.com'
 ```
 
-3. Append the provided public key:
+3. Install the new public key for the target Linux user.
+
+Important: do not run `mkdir -p ~/.ssh` as the operator account when onboarding someone else.
+Always write to the new user's home directory.
 
 ```bash
-cat >> ~/.ssh/authorized_keys <<'EOF'
-ssh-ed25519 AAAA...REPLACE_WITH_REAL_PUBLIC_KEY... user@company.com
-EOF
+sudo -u "$NEW_LINUX_USER" mkdir -p "/home/$NEW_LINUX_USER/.ssh"
+sudo -u "$NEW_LINUX_USER" chmod 700 "/home/$NEW_LINUX_USER/.ssh"
+sudo -u "$NEW_LINUX_USER" touch "/home/$NEW_LINUX_USER/.ssh/authorized_keys"
+sudo -u "$NEW_LINUX_USER" chmod 600 "/home/$NEW_LINUX_USER/.ssh/authorized_keys"
 ```
 
-4. Share the Linux username with the teammate.
-5. Validate teammate access:
+4. Append the provided public key:
+
+```bash
+printf '%s\n' "$NEW_PUBLIC_KEY" | sudo -u "$NEW_LINUX_USER" tee -a "/home/$NEW_LINUX_USER/.ssh/authorized_keys" >/dev/null
+```
+
+5. Share the Linux username with the teammate.
+6. Validate teammate access:
 
 ```bash
 ssh vulnclaw-onebox
